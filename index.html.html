@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Income & Product Store</title>
+<style>
+:root{--pink:#e83e8c;--purple:#6f42c1;--bg:#f6f5fb;--text:#262238;--muted:#77758a;--white:#fff;--line:#ece9f3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text)}
+.layout{display:flex;min-height:100vh}.sidebar{width:245px;background:#211b35;color:#fff;padding:24px 16px;flex-shrink:0}
+.brand{font-weight:800;font-size:20px;margin:4px 8px 26px}.brand span{color:#ff83b8}
+.nav button{width:100%;text-align:left;border:0;background:transparent;color:#d9d4e6;padding:13px 14px;border-radius:10px;margin:3px 0;cursor:pointer;font-size:15px}
+.nav button.active,.nav button:hover{background:#3b2e58;color:white}.sidebar small{display:block;color:#a9a1bd;margin:30px 10px 8px}
+main{flex:1;min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.topbar h1{font-size:21px;margin:0}.badge{background:#fce7f2;color:#bd246c;padding:8px 12px;border-radius:30px;font-size:13px}
+.content{padding:26px;max-width:1400px;margin:auto}.notice{background:#fff4d6;border:1px solid #f4dfa0;color:#70550c;padding:12px 15px;border-radius:10px;margin-bottom:20px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 3px 14px #24173b06}
+.statlabel{color:var(--muted);font-size:14px}.statvalue{font-size:28px;font-weight:800;margin:10px 0 4px}.statnote{font-size:12px;color:#918ca3}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:20px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:18px;margin:0}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--purple);color:#fff;cursor:pointer;font-weight:600}.btn.pink{background:var(--pink)}.btn.light{background:#f1edf8;color:#51416e}.btn.danger{background:#ffe8ed;color:#b42348}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:150px}.field label{font-size:13px;color:var(--muted)}input,select,textarea{border:1px solid #ded9e8;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;min-width:0;width:100%}
+table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-weight:600;background:#fbfaff}td img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#f3eff8}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;background:#e7f7ed;color:#247b45}.pill.pending{background:#fff2d9;color:#93630b}.pill.inactive{background:#f0edf4;color:#716b80}
+.hidden{display:none!important}.empty{color:var(--muted);text-align:center;padding:25px}.actions{display:flex;gap:7px;flex-wrap:wrap}.upload{font-size:12px;max-width:190px}.proof{max-width:90px;max-height:65px;object-fit:contain;display:block;margin-top:5px}
+footer{color:#9993a9;font-size:12px;padding:8px 0 25px}
+@media(max-width:900px){.sidebar{width:190px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:18px}.topbar{padding:0 18px}}
+@media(max-width:600px){.layout{display:block}.sidebar{width:100%;padding:12px}.brand{margin:4px 8px 12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.sidebar small{display:none}.stats{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.statvalue{font-size:23px}.topbar{height:62px}.topbar h1{font-size:18px}.content{padding:12px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">ADMIN <span>CONTROL</span></div>
+  <div class="nav">
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="products">▣ Product Management</button>
+    <button data-page="payments">৳ Payment Activation</button>
+    <button data-page="withdrawals">⇧ Withdraw & Proof</button>
+    <button data-page="orders">▤ Orders & Sales</button>
+    <button data-page="settings">⚙ Website Settings</button>
+  </div>
+  <small>DEMO ADMIN PANEL</small>
+</aside>
+<main>
+  <header class="topbar"><h1 id="pageTitle">Dashboard</h1><span class="badge">Demo mode • Browser only</span></header>
+  <div class="content">
+    <div class="notice">এটি প্রাথমিক ডেমো Admin Panel। এখানে পরিবর্তন এই ব্রাউজারে সংরক্ষিত হবে। লাইভ ইউজার, নিরাপদ লগইন, আসল পেমেন্ট/উত্তোলন চালু করতে সার্ভার ও ডাটাবেস লাগবে।</div>
+
+    <section id="dashboard" class="page">
+      <div class="stats">
+        <div class="card"><div class="statlabel">মোট পণ্য</div><div class="statvalue" id="statProducts">0</div><div class="statnote">Product catalog</div></div>
+        <div class="card"><div class="statlabel">Activation pending</div><div class="statvalue" id="statPayments">0</div><div class="statnote">Payment requests</div></div>
+        <div class="card"><div class="statlabel">Withdraw pending</div><div class="statvalue" id="statWithdrawals">0</div><div class="statnote">Withdrawal requests</div></div>
+        <div class="card"><div class="statlabel">Completed sales</div><div class="statvalue" id="statSales">0</div><div class="statnote">Verified orders</div></div>
+      </div>
+      <div class="panel"><div class="panelhead"><h2>সাইটের প্রাথমিক সেটআপ</h2><button class="btn pink" onclick="showPage('products')">+ পণ্য যোগ করুন</button></div>
+        <p>পণ্য, বিক্রয়মূল্য ও বিক্রির পর কমিশন এখানে পরিচালনা করুন। কমিশন শুধু যাচাইকৃত পণ্য বিক্রির পর দেওয়ার জন্য সেট করুন।</p>
+      </div>
+      <div class="panel"><h2>Recent activity</h2><div id="recentActivity" class="empty">এখনো কোনো activity নেই।</div></div>
+    </section>
+
+    <section id="products" class="page hidden">
+      <div class="panel">
+        <div class="panelhead"><h2 id="productFormTitle">নতুন পণ্য যোগ করুন</h2><button class="btn light" onclick="resetProductForm()">Reset</button></div>
+        <form id="productForm">
+          <input type="hidden" id="productId">
+          <div class="row">
+            <div class="field"><label>পণ্যের নাম *</label><input id="pName" required placeholder="যেমন: Face Wash"></div>
+            <div class="field"><label>বিক্রয়মূল্য (৳) *</label><input id="pPrice" type="number" min="1" required></div>
+            <div class="field"><label>প্রতি verified sale কমিশন (৳)</label><input id="pCommission" type="number" min="0" value="0" required></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <div class="field"><label>পণ্যের ছবি URL (ঐচ্ছিক)</label><input id="pImage" placeholder="https://..."></div>
+            <div class="field"><label>স্টক (ঐচ্ছিক)</label><input id="pStock" type="number" min="0" placeholder="যেমন: 25"></div>
+            <div class="field"><label>স্ট্যাটাস</label><select id="pActive"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+          </div>
+          <div class="field" style="margin-top:12px"><label>বিবরণ</label><textarea id="pDescription" rows="2" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ"></textarea></div>
+          <div style="margin-top:15px"><button class="btn" type="submit">Save Product</button></div>
+        </form>
+      </div>
+      <div class="panel"><div class="panelhead"><h2>Product List</h2><span id="productCount" class="badge">0 products</span></div>
+        <div class="tablewrap"><table><thead><tr><th>ছবি</th><th>পণ্য</th><th>মূল্য</th><th>কমিশন</th><th>স্টক</th><th>স্ট্যাটাস</th><th>Action</th></tr></thead><tbody id="productRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="payments" class="page hidden">
+      <div class="panel"><div class="panelhead"><h2>অ্যাকাউন্ট অ্যাক্টিভেশন পেমেন্ট</h2><span class="badge">Activation fee: ৳200</span></div>
+        <div class="notice">Demo-তে নমুনা রিকোয়েস্ট যোগ করা যায়। লাইভে Transaction ID ও পেমেন্ট provider থেকে যাচাই না করে approve করবেন না।</div>
+        <div class="row"><div class="field"><label>Member name</label><input id="payName" placeholder="সদস্যের নাম"></div><div class="field"><label>Mobile</label><input id="payMobile" placeholder="01XXXXXXXXX"></div><div class="field"><label>Transaction ID</label><input id="payTxn" placeholder="TXN123..."></div><button class="btn" style="align-self:end" onclick="addPayment()">Add demo request</button></div>
+      </div>
+      <div class="panel"><h2 style="margin-bottom:15px">Payment Requests</h2><div class="tablewrap"><table><thead><tr><th>Member</th><th>Mobile</th><th>Amount</th><th>Transaction ID</th><th>Status</th><th>Action</th></tr></thead><tbody id="paymentRows"></tbody></table></div></div>
+    </section>
+
+    <section id="withdrawals" class="page hidden">
+      <div class="panel"><div class="panelhead"><h2>Withdraw Management</h2><span class="badge">Minimum: ৳300</span></div>
+        <div class="notice">Withdraw proof আপলোড করলে demo-তে ফাইলটি এই ব্রাউজারে preview হিসেবে থাকবে। Live site-এ নিরাপদ server storage প্রয়োজন।</div>
+        <div class="row"><div class="field"><label>Member name</label><input id="wName" placeholder="সদস্যের নাম"></div><div class="field"><label>Amount (৳)</label><input id="wAmount" type="number" min="300" placeholder="300"></div><div class="field"><label>Payment method</label><select id="wMethod"><option>bKash</option><option>Nagad</option><option>Bank</option></select></div><div class="field"><label>Account number</label><input id="wAccount" placeholder="Member payment number"></div><button class="btn" style="align-self:end" onclick="addWithdrawal()">Add demo request</button></div>
+      </div>
+      <div class="panel"><h2 style="margin-bottom:15px">Withdraw Requests & Proof</h2><div class="tablewrap"><table><thead><tr><th>Member</th><th>Amount</th><th>Method / Account</th><th>Status</th><th>Transaction ID</th><th>Proof upload</th><th>Action</th></tr></thead><tbody id="withdrawRows"></tbody></table></div></div>
+    </section>
+
+    <section id="orders" class="page hidden">
+      <div class="panel"><div class="panelhead"><h2>Orders & Sales</h2><button class="btn light" onclick="addDemoOrder()">Add demo sale</button></div>
+        <div class="notice">কমিশন কেবল delivered/verified sale-এর জন্য গণনা করার ব্যবস্থা লাইভ backend-এ করা হবে।</div>
+        <div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Member</th><th>Product</th><th>Sale amount</th><th>Commission</th><th>Status</th><th>Action</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="settings" class="page hidden">
+      <div class="panel"><h2 style="margin-bottom:16px">Website Settings</h2>
+        <form id="settingsForm">
+          <div class="row"><div class="field"><label>Website name</label><input id="sName" value="My Income Store"></div><div class="field"><label>Activation fee (৳)</label><input id="sFee" type="number" value="200" min="0"></div><div class="field"><label>Minimum withdraw (৳)</label><input id="sMin" type="number" value="300" min="300"></div></div>
+          <div class="row" style="margin-top:12px"><div class="field"><label>Payment number</label><input id="sPayment" placeholder="আপনার ব্যবসার পেমেন্ট নম্বর"></div><div class="field"><label>Payment instructions</label><input id="sInstructions" placeholder="Send money / payment instructions"></div></div>
+          <div style="margin-top:15px"><button class="btn" type="submit">Save Settings</button></div>
+        </form>
+      </div>
+      <div class="panel"><h2>Demo data</h2><p>নমুনা পণ্য ও রিকোয়েস্ট মুছে আবার শুরু করতে পারবেন।</p><button class="btn danger" onclick="resetAll()">Reset demo data</button></div>
+    </section>
+    <footer>Prototype only. Do not use this browser-only demo to handle real customer funds or private information.</footer>
+  </div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const load=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
+const save=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
+let products=load('demo_products',[]);
+let payments=load('demo_payments',[]);
+let withdrawals=load('demo_withdrawals',[]);
+let orders=load('demo_orders',[]);
+let settings=load('demo_settings',{name:'My Income Store',fee:200,min:300,payment:'',instructions:''});
+let activities=load('demo_activity',[]);
+function persist(){save('demo_products',products);save('demo_payments',payments);save('demo_withdrawals',withdrawals);save('demo_orders',orders);save('demo_settings',settings);save('demo_activity',activities);render();}
+function logActivity(text){activities.unshift(new Date().toLocaleString('bn-BD')+' — '+text);activities=activities.slice(0,6)}
+function showPage(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dashboard',products:'Product Management',payments:'Payment Activation',withdrawals:'Withdraw & Proof',orders:'Orders & Sales',settings:'Website Settings'})[page];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function resetProductForm(){ $('productForm').reset();$('productId').value='';$('pCommission').value=0;$('productFormTitle').textContent='নতুন পণ্য যোগ করুন';}
+$('productForm').addEventListener('submit',e=>{e.preventDefault();let id=$('productId').value||('P'+Date.now());let item={id,name:$('pName').value.trim(),price:+$('pPrice').value,commission:+$('pCommission').value,image:$('pImage').value.trim(),stock:$('pStock').value===''?null:+$('pStock').value,active:$('pActive').value==='true',description:$('pDescription').value};let idx=products.findIndex(p=>p.id===id);if(idx>=0)products[idx]=item;else products.unshift(item);logActivity((idx>=0?'Updated':'Added')+' product: '+item.name);persist();resetProductForm();});
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;$('productId').value=p.id;$('pName').value=p.name;$('pPrice').value=p.price;$('pCommission').value=p.commission;$('pImage').value=p.image||'';$('pStock').value=p.stock??'';$('pActive').value=String(p.active);$('pDescription').value=p.description||'';$('productFormTitle').textContent='পণ্য Edit করুন';window.scrollTo({top:0,behavior:'smooth'});}
+function deleteProduct(id){if(confirm('এই পণ্যটি মুছে ফেলবেন?')){products=products.filter(p=>p.id!==id);logActivity('Deleted a product');persist();}}
+function addPayment(){let name=$('payName').value.trim(),mobile=$('payMobile').value.trim(),txn=$('payTxn').value.trim();if(!name||!txn){alert('Member name এবং Transaction ID দিন');return}payments.unshift({id:Date.now(),name,mobile,txn,status:'Pending'});logActivity('New activation payment request');$('payName').value=$('payMobile').value=$('payTxn').value='';persist();}
+function paymentAction(id,action){let p=payments.find(x=>x.id===id);if(!p)return;p.status=action;logActivity('Activation '+action+' for '+p.name);persist();}
+function addWithdrawal(){let name=$('wName').value.trim(),amount=+$ ('wAmount').value;let method=$('wMethod').value,account=$('wAccount').value.trim();if(!name||amount<300||!account){alert('নাম, ৳300 বা বেশি amount এবং account number দিন');return}withdrawals.unshift({id:Date.now(),name,amount,method,account,status:'Pending',txn:'',proof:''});logActivity('New withdraw request');$('wName').value=$('wAmount').value=$('wAccount').value='';persist();}
+function withdrawAction(id,action){let w=withdrawals.find(x=>x.id===id);if(!w)return;if(action==='Paid'&&!w.txn){alert('Paid করার আগে Transaction ID দিন');return}w.status=action;logActivity('Withdraw '+action+' for '+w.name);persist();}
+function setTxn(id,value){let w=withdrawals.find(x=>x.id===id);if(w){w.txn=value;save('demo_withdrawals',withdrawals)}}
+function uploadProof(id,input){let file=input.files[0];if(!file)return;if(file.size>2*1024*1024){alert('Demo-তে 2MB-এর ছোট ছবি দিন');input.value='';return}let reader=new FileReader();reader.onload=()=>{let w=withdrawals.find(x=>x.id===id);if(w){w.proof=reader.result;logActivity('Uploaded withdraw proof');persist()}};reader.readAsDataURL(file)}
+function addDemoOrder(){if(!products.length){alert('আগে একটি পণ্য যোগ করুন');return}let p=products[0];orders.unshift({id:'ORD'+Date.now().toString().slice(-6),member:'Demo Member',product:p.name,amount:p.price,commission:p.commission,status:'Pending'});logActivity('Added demo order');persist();}
+function orderAction(id,action){let o=orders.find(x=>x.id===id);if(o){o.status=action;logActivity('Order '+action+' '+o.id);persist();}}
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();settings={name:$('sName').value,fee:+$('sFee').value,min:+$('sMin').value,payment:$('sPayment').value,instructions:$('sInstructions').value};logActivity('Website settings updated');persist();alert('Demo settings saved');});
+function render(){
+$('statProducts').textContent=products.length;$('statPayments').textContent=payments.filter(x=>x.status==='Pending').length;$('statWithdrawals').textContent=withdrawals.filter(x=>x.status==='Pending').length;$('statSales').textContent=orders.filter(x=>x.status==='Verified').length;
+$('productCount').textContent=products.length+' products';
+$('productRows').innerHTML=products.map(p=>`<tr><td>${p.image?`<img src="${esc(p.image)}" alt="">`:'📦'}</td><td><b>${esc(p.name)}</b><br><small>${esc(p.description||'')}</small></td><td>৳${p.price}</td><td>৳${p.commission}</td><td>${p.stock??'—'}</td><td><span class="pill ${p.active?'':'inactive'}">${p.active?'Active':'Inactive'}</span></td><td><div class="actions"><button class="btn light" onclick="editProduct('${p.id}')">Edit</button><button class="btn danger" onclick="deleteProduct('${p.id}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">এখনো পণ্য যোগ করা হয়নি।</td></tr>';
+$('paymentRows').innerHTML=payments.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.mobile||'—')}</td><td>৳200</td><td>${esc(p.txn)}</td><td><span class="pill ${p.status==='Pending'?'pending':''}">${p.status}</span></td><td>${p.status==='Pending'?`<div class="actions"><button class="btn" onclick="paymentAction(${p.id},'Approved')">Approve</button><button class="btn danger" onclick="paymentAction(${p.id},'Rejected')">Reject</button></div>`:'—'}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">কোনো payment request নেই।</td></tr>';
+$('withdrawRows').innerHTML=withdrawals.map(w=>`<tr><td>${esc(w.name)}</td><td>৳${w.amount}</td><td>${esc(w.method)}<br>${esc(w.account)}</td><td><span class="pill ${w.status==='Pending'?'pending':''}">${w.status}</span></td><td><input style="min-width:125px" value="${esc(w.txn)}" placeholder="Transaction ID" onchange="setTxn(${w.id},this.value)"></td><td><input class="upload" type="file" accept="image/*" onchange="uploadProof(${w.id},this)">${w.proof?`<img class="proof" src="${w.proof}" alt="Payment proof">`:'<small>Proof not uploaded</small>'}</td><td>${w.status==='Pending'?`<div class="actions"><button class="btn" onclick="withdrawAction(${w.id},'Paid')">Mark Paid</button><button class="btn danger" onclick="withdrawAction(${w.id},'Rejected')">Reject</button></div>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">কোনো withdraw request নেই।</td></tr>';
+$('orderRows').innerHTML=orders.map(o=>`<tr><td>${o.id}</td><td>${esc(o.member)}</td><td>${esc(o.product)}</td><td>৳${o.amount}</td><td>৳${o.commission}</td><td><span class="pill ${o.status==='Pending'?'pending':''}">${o.status}</span></td><td>${o.status==='Pending'?`<button class="btn" onclick="orderAction('${o.id}','Verified')">Verify sale</button> <button class="btn danger" onclick="orderAction('${o.id}','Cancelled')">Cancel</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">কোনো order নেই।</td></tr>';
+$('recentActivity').innerHTML=activities.map(a=>`<div style="padding:9px 0;border-bottom:1px solid #eee">${esc(a)}</div>`).join('')||'এখনো কোনো activity নেই।';
+$('sName').value=settings.name;$('sFee').value=settings.fee;$('sMin').value=settings.min;$('sPayment').value=settings.payment;$('sInstructions').value=settings.instructions;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function resetAll(){if(confirm('সব demo data মুছে ফেলবেন?')){['demo_products','demo_payments','demo_withdrawals','demo_orders','demo_settings','demo_activity'].forEach(k=>localStorage.removeItem(k));location.reload();}}
+render();
+</script>
+</body>
+</html>
